@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UANG KAS KELAS — XI TKJ 2</title>
+  <link rel="icon" type="image/png" href="LOGO KELAS.jpg" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>REKAPAN UANG KAS KELAS — XI TKJ 2</h1>
+        <p class="muted">Bayar: 2x/minggu @Rp2.000 → Rp4.000/minggu.  Edit hanya dengan password.</p>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Main tabs">
+        <button class="tab-btn active" data-tab="data" role="tab">DATA KAS</button>
+        <button class="tab-btn" data-tab="saldo" role="tab">SALDO KAS</button>
+        <button class="tab-btn" data-tab="rincian" role="tab">RINCIAN KAS</button>
+      </nav>
+
+      <div class="controls">
+        <button id="btnEditToggle" class="btn outline">🔒 Edit Mode</button>
+        <button id="btnLock" class="btn hide">🔐 Kunci Lagi</button>
+        <span class="small muted">Mode: <strong id="modeLabel">Lihat saja</strong></span>
+      </div>
+    </header>
+
+    <main>
+      <!-- DATA KAS -->
+      <section id="tab-data" class="tab-panel">
+        <div class="panel-head">
+          <div class="left">
+            <label>Per bayar (Rp)
+              <input id="amtPerPayment" type="number" value="2000" min="0" step="100" />
+               </label>
+                <label>View bulan:
+                   <select id="monthView"></select>
+                  </label>
+                <label>Per bulan bayar (x)
+              <input id="threshold" type="number" value="8" min="0" max="8" step="1" />
+            </label>
+            <button id="resetMonth" class="btn danger">Reset Bulan Ini</button>
+            <button id="resetAll" class="btn danger">Reset Semua Data</button>
+            <button id="exportCSVAll" class="btn outline">Ekspor Semua Transaksi</button>
+            <button id="downloadProject" class="btn outline">Download Project Files</button>
+          </div>
+
+          <div class="hint small muted">Klik kotak untuk mencatat setor. Butuh mode edit (tombol Edit Mode) untuk mengubah.</div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-scroll">
+            <table id="kasTable" class="kas-table" aria-label="Tabel Data Kas"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SALDO KAS -->
+      <section id="tab-saldo" class="tab-panel hide">
+        <div class="cards">
+          <div class="card balance">
+            <div class="card-title">Saldo Saat Ini</div>
+            <div class="big" id="saldoTotal">Rp0</div>
+            <div class="small muted">Total masuk - total keluar</div>
+          </div>
+          <div class="card stats">
+            <div class="card-title">Ringkasan</div>
+            <div class="stat-row"><span>Total Masuk</span><strong id="totalIn">Rp0</strong></div>
+            <div class="stat-row"><span>Total Keluar</span><strong id="totalOut">Rp0</strong></div>
+          </div>
+        </div>
+
+        <div class="card full">
+          <div class="card-title">Riwayat & Saldo (urut tanggal)</div>
+          <div class="table-scroll">
+            <table id="saldoTable" class="simple-table">
+              <thead><tr><th>#</th><th>Tanggal</th><th>Keterangan</th><th>Masuk</th><th>Keluar</th><th>Saldo</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RINCIAN KAS -->
+      <section id="tab-rincian" class="tab-panel hide">
+        <div class="card form-row">
+          <div class="form-left">
+            <label>Barang / Keterangan
+              <input id="expDesc" class="input" placeholder="Contoh: Beli spidol" />
+            </label>
+            <label>Harga (Rp)
+              <input id="expAmount" type="number" class="input" placeholder="contoh 15000" />
+            </label>
+            <label>Tanggal
+              <input id="expDate" type="date" class="input" />
+            </label>
+          </div>
+          <div class="form-actions">
+            <button id="addExpense" class="btn">Tambah Pengeluaran</button>
+            <button id="exportCSV" class="btn outline">Ekspor CSV</button>
+          </div>
+        </div>
+
+        <div class="card full">
+          <div class="card-title">Rincian Pengeluaran</div>
+          <div class="table-scroll">
+            <table id="rincianTable" class="simple-table">
+              <thead><tr><th>#</th><th>Tanggal</th><th>Barang</th><th>Harga</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+<!-- ...existing code... -->
+
+    <footer>
+      <div class="footer-main">
+        <div class="footer-contact-title">HUBUNGI KAMI (BENDAHARA):</div>
+        <div class="footer-contacts-vertical">
+          <div class="footer-person">
+            <span class="footer-name">Kasya Putra</span>
+            <div class="footer-contact-links">
+              <a href="https://wa.me/6289525856185" target="_blank" class="footer-icon" aria-label="WhatsApp">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" />
+                <span class="footer-label">WhatsApp</span>
+              </a>
+              <a href="https://instagram.com/@ksylxndr" target="_blank" class="footer-icon" aria-label="Instagram">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" />
+                <span class="footer-label">Instagram</span>
+              </a>
+            </div>
+          </div>
+          <div class="footer-person">
+            <span class="footer-name">Mualif Ikhsan Rafif</span>
+            <div class="footer-contact-links">
+              <a href="https://wa.me/6285218881521" target="_blank" class="footer-icon" aria-label="WhatsApp">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="WhatsApp" />
+                <span class="footer-label">WhatsApp</span>
+              </a>
+              <a href="https://instagram.com/@aiootstroo" target="_blank" class="footer-icon" aria-label="Instagram">
+                <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" />
+                <span class="footer-label">Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-info">
+          <span>Dibuat oleh Kasya Putra - Disimpan di GitHub (ksylxn).</span>
+        </div>
+      </div>
+      <div class="footer-copy-bg">
+        <span>© 2025-2026 XI TKJ 2.  All rights reserved.</span>
+      </div>
+    </footer>
+
+<!-- ...existing code... -->
+
+  <!-- Password small box in corner (non-blocking) -->
+  <div id="pwBox" class="pwbox hide" aria-hidden="true">
+    <input id="pwInput" type="password" placeholder="Password edit" />
+    <div class="pw-actions">
+      <button id="pwOk" class="btn">Masuk</button>
+      <button id="pwCancel" class="btn outline">Batal</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
